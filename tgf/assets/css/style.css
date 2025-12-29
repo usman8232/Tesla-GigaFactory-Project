@@ -1,0 +1,157 @@
+:root{
+  --tesla-red:#e82127;
+  --ink:#0b1220;
+  --ink-2:#111827;
+  --muted:#6b7280;
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --border:#e5e7eb;
+  --radius:16px;
+}
+
+body{
+  font-family:'Roboto',system-ui,-apple-system,Segoe UI,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--ink-2);
+}
+
+.tesla-red{color:var(--tesla-red);}
+
+.btn-tesla{
+  background:var(--tesla-red);
+  border-color:var(--tesla-red);
+  color:#fff;
+  border-radius:12px;
+  padding:.8rem 1.25rem;
+  font-weight:700;
+}
+.btn-tesla:hover{background:#c91b20;border-color:#c91b20;color:#fff;}
+
+.badge-tesla{
+  background:rgba(232,33,39,.10);
+  color:var(--tesla-red);
+  border:1px solid rgba(232,33,39,.18);
+  padding:.5rem .75rem;
+  border-radius:999px;
+  font-weight:700;
+}
+
+.landing-hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(1200px 600px at 50% 0%, rgba(232,33,39,.12), transparent 60%),
+             linear-gradient(135deg,#f4f4f4 0%,#ffffff 100%);
+}
+
+.hero-content{
+  text-align:center;
+  max-width:720px;
+  padding:2.5rem;
+}
+
+.card-soft{
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:0 10px 30px rgba(15,23,42,.06);
+}
+
+.icon-pill{
+  width:44px;
+  height:44px;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  color:#fff;
+  background:linear-gradient(135deg,var(--tesla-red),#b31217);
+}
+
+.app-shell{min-height:100vh;display:flex;}
+
+.sidebar{
+  width:280px;
+  background:var(--ink);
+  color:#e5e7eb;
+  padding:18px;
+  position:sticky;
+  top:0;
+  height:100vh;
+}
+
+.sidebar .brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:900;
+  letter-spacing:.3px;
+  margin-bottom:14px;
+}
+
+.sidebar .brand-badge{
+  width:38px;
+  height:38px;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(232,33,39,.18);
+  color:var(--tesla-red);
+  border:1px solid rgba(232,33,39,.22);
+}
+
+.sidebar .nav-section{margin-top:10px;margin-bottom:8px;font-size:.75rem;color:#9ca3af;text-transform:uppercase;letter-spacing:.12em;}
+
+.sidebar a.nav-link{
+  color:#cbd5e1;
+  border-radius:12px;
+  padding:.65rem .75rem;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.sidebar a.nav-link:hover{background:rgba(255,255,255,.06);color:#fff;}
+.sidebar a.nav-link.active{background:rgba(232,33,39,.18);color:#fff;border:1px solid rgba(232,33,39,.22);}
+
+.main{
+  flex:1;
+  padding:22px;
+}
+
+.topbar{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:14px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:0 10px 30px rgba(15,23,42,.04);
+}
+
+.kpi{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:16px;
+  box-shadow:0 10px 30px rgba(15,23,42,.04);
+}
+
+.kpi .label{color:var(--muted);font-weight:600;font-size:.85rem;}
+.kpi .value{font-size:1.6rem;font-weight:900;}
+
+.table-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:0 10px 30px rgba(15,23,42,.04);
+}
+
+.table-card .table{margin:0;}
+
+.form-control,.form-select{border-radius:12px;}
+
+.alert{border-radius:14px;}

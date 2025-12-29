@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Inventory Item UI | Tesla GFMS</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/tgf/assets/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">TG</div>
+        <div>
+          <div style="line-height:1.1">Tesla GFMS</div>
+          <div style="font-size:.8rem;color:#9ca3af;">UI Prototype</div>
+        </div>
+      </div>
+      <div class="nav-section">Main</div>
+      <a class="nav-link" href="dashboard.html">Dashboard</a>
+      <div class="nav-section">Modules</div>
+      <a class="nav-link" href="production-orders.html">Production</a>
+      <a class="nav-link active" href="inventory-items.html">Inventory</a>
+      <a class="nav-link" href="employees.html">HR</a>
+      <a class="nav-link" href="quality-checks.html">Quality</a>
+      <div class="nav-section">Prototype</div>
+      <a class="nav-link" href="index.html">UI Home</a>
+    </aside>
+
+    <main class="main">
+      <div class="topbar mb-4">
+        <div>
+          <div style="font-weight:900;font-size:1.1rem;">Add Inventory Item</div>
+          <div style="color:#6b7280;font-size:.9rem;">Form UI (prototype only).</div>
+        </div>
+        <div class="d-flex gap-2">
+          <a class="btn btn-outline-dark" href="inventory-items.html">Back</a>
+          <button class="btn btn-tesla" disabled>Save</button>
+        </div>
+      </div>
+
+      <div class="card card-soft">
+        <div class="card-body p-4">
+          <form class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">Item Code</label>
+              <input class="form-control" placeholder="LITH-001" />
+            </div>
+            <div class="col-md-8">
+              <label class="form-label">Name</label>
+              <input class="form-control" placeholder="Lithium-Ion Cells" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Category</label>
+              <input class="form-control" placeholder="Raw Materials" />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Stock</label>
+              <input class="form-control" type="number" min="0" value="0" />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Minimum</label>
+              <input class="form-control" type="number" min="0" value="10" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Unit</label>
+              <input class="form-control" value="pcs" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Unit Cost</label>
+              <input class="form-control" type="number" step="0.01" min="0" placeholder="5.50" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Supplier</label>
+              <input class="form-control" placeholder="Panasonic" />
+            </div>
+            <div class="col-12 d-flex justify-content-end gap-2">
+              <a class="btn btn-outline-dark" href="inventory-items.html">Cancel</a>
+              <button class="btn btn-tesla" type="button">Save (UI)</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

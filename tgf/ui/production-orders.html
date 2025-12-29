@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Production Orders UI | Tesla GFMS</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/tgf/assets/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">TG</div>
+        <div>
+          <div style="line-height:1.1">Tesla GFMS</div>
+          <div style="font-size:.8rem;color:#9ca3af;">UI Prototype</div>
+        </div>
+      </div>
+
+      <div class="nav-section">Main</div>
+      <a class="nav-link" href="dashboard.html">Dashboard</a>
+
+      <div class="nav-section">Modules</div>
+      <a class="nav-link active" href="production-orders.html">Production</a>
+      <a class="nav-link" href="inventory-items.html">Inventory</a>
+      <a class="nav-link" href="employees.html">HR</a>
+      <a class="nav-link" href="quality-checks.html">Quality</a>
+
+      <div class="nav-section">Prototype</div>
+      <a class="nav-link" href="index.html">UI Home</a>
+    </aside>
+
+    <main class="main">
+      <div class="topbar mb-4">
+        <div>
+          <div style="font-weight:900;font-size:1.1rem;">Production Orders</div>
+          <div style="color:#6b7280;font-size:.9rem;">Create, schedule and monitor factory orders.</div>
+        </div>
+        <div class="d-flex gap-2">
+          <a class="btn btn-outline-dark" href="production-add.html">New Order</a>
+          <button class="btn btn-tesla">Export</button>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-3">
+          <div class="kpi"><div class="label">Pending</div><div class="value">6</div></div>
+        </div>
+        <div class="col-md-3">
+          <div class="kpi"><div class="label">In Progress</div><div class="value">4</div></div>
+        </div>
+        <div class="col-md-3">
+          <div class="kpi"><div class="label">Completed</div><div class="value">18</div></div>
+        </div>
+        <div class="col-md-3">
+          <div class="kpi"><div class="label">Urgent</div><div class="value">2</div></div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="p-3 border-bottom d-flex flex-wrap gap-2 justify-content-between align-items-center">
+          <div style="font-weight:800;">Orders</div>
+          <div class="d-flex gap-2">
+            <input class="form-control" style="max-width:240px" placeholder="Search order # / product" />
+            <select class="form-select" style="max-width:170px">
+              <option>All Status</option>
+              <option>pending</option>
+              <option>in_progress</option>
+              <option>completed</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Order #</th>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Due</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-semibold">ORD-2025-0102</td>
+                <td>Model 3 Battery Pack</td>
+                <td>60</td>
+                <td><span class="badge bg-light text-dark border">high</span></td>
+                <td><span class="badge text-bg-secondary">pending</span></td>
+                <td>2025-12-26</td>
+                <td class="text-end">
+                  <button class="btn btn-sm btn-outline-dark">View</button>
+                  <button class="btn btn-sm btn-outline-danger">Cancel</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">ORD-2025-0101</td>
+                <td>Model Y Battery Pack</td>
+                <td>40</td>
+                <td><span class="badge bg-light text-dark border">urgent</span></td>
+                <td><span class="badge text-bg-warning">in_progress</span></td>
+                <td>2025-12-22</td>
+                <td class="text-end">
+                  <button class="btn btn-sm btn-outline-dark">View</button>
+                  <button class="btn btn-sm btn-outline-danger">Cancel</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">ORD-2025-0098</td>
+                <td>Model 3 Motor</td>
+                <td>25</td>
+                <td><span class="badge bg-light text-dark border">medium</span></td>
+                <td><span class="badge text-bg-success">completed</span></td>
+                <td>2025-12-10</td>
+                <td class="text-end">
+                  <button class="btn btn-sm btn-outline-dark">View</button>
+                  <button class="btn btn-sm btn-outline-secondary">Report</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

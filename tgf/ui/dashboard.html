@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard UI | Tesla GFMS</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/tgf/assets/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">TG</div>
+        <div>
+          <div style="line-height:1.1">Tesla GFMS</div>
+          <div style="font-size:.8rem;color:#9ca3af;">UI Prototype</div>
+        </div>
+      </div>
+
+      <div class="nav-section">Main</div>
+      <a class="nav-link active" href="dashboard.html">Dashboard</a>
+
+      <div class="nav-section">Modules</div>
+      <a class="nav-link" href="production-orders.html">Production</a>
+      <a class="nav-link" href="inventory-items.html">Inventory</a>
+      <a class="nav-link" href="employees.html">HR</a>
+      <a class="nav-link" href="quality-checks.html">Quality</a>
+
+      <div class="nav-section">Prototype</div>
+      <a class="nav-link" href="index.html">Back to UI Home</a>
+    </aside>
+
+    <main class="main">
+      <div class="topbar mb-4">
+        <div>
+          <div style="font-weight:900;font-size:1.1rem;">Dashboard</div>
+          <div style="color:#6b7280;font-size:.9rem;">Good morning, <b>Admin</b></div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-light text-dark border">Role: admin</span>
+          <button class="btn btn-sm btn-outline-dark">Export</button>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-3">
+          <div class="kpi">
+            <div class="label">Active Employees</div>
+            <div class="value">128</div>
+            <div class="text-muted">+4 this week</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="kpi">
+            <div class="label">Active Orders</div>
+            <div class="value">12</div>
+            <div class="text-muted">3 urgent</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="kpi">
+            <div class="label">Low Stock Items</div>
+            <div class="value">5</div>
+            <div class="text-muted">Needs reorder</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="kpi">
+            <div class="label">Pending Quality</div>
+            <div class="value">7</div>
+            <div class="text-muted">Inspection queue</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <div class="table-card">
+            <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+              <div style="font-weight:800;">Production Output (Weekly)</div>
+              <span class="badge bg-light text-dark border">Sample Chart</span>
+            </div>
+            <div class="p-3">
+              <canvas id="outChart" height="120"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="table-card">
+            <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+              <div style="font-weight:800;">Recent Activity</div>
+              <span class="badge bg-light text-dark border">Log</span>
+            </div>
+            <div class="list-group list-group-flush">
+              <div class="list-group-item">
+                <div class="d-flex justify-content-between">
+                  <span><b>Order ORD-2025-0102</b> created</span>
+                  <small class="text-muted">2m</small>
+                </div>
+                <small class="text-muted">Production module</small>
+              </div>
+              <div class="list-group-item">
+                <div class="d-flex justify-content-between">
+                  <span><b>LITH-001</b> stock updated</span>
+                  <small class="text-muted">18m</small>
+                </div>
+                <small class="text-muted">Inventory module</small>
+              </div>
+              <div class="list-group-item">
+                <div class="d-flex justify-content-between">
+                  <span><b>QC</b> check marked <span class="badge text-bg-success">pass</span></span>
+                  <small class="text-muted">1h</small>
+                </div>
+                <small class="text-muted">Quality module</small>
+              </div>
+              <div class="list-group-item">
+                <div class="d-flex justify-content-between">
+                  <span><b>EMP-0009</b> added</span>
+                  <small class="text-muted">3h</small>
+                </div>
+                <small class="text-muted">HR module</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('outChart');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets: [{
+          label: 'Units',
+          data: [120, 150, 135, 170, 165, 180, 210],
+          borderColor: '#e82127',
+          backgroundColor: 'rgba(232,33,39,.12)',
+          fill: true,
+          tension: 0.35,
+          pointRadius: 3
+        }]
+      },
+      options: {
+        plugins: { legend: { display: false } },
+        scales: { y: { grid: { color: 'rgba(0,0,0,.05)' } }, x: { grid: { display: false } } }
+      }
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

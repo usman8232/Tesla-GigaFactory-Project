@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quality Checks UI | Tesla GFMS</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/tgf/assets/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">TG</div>
+        <div>
+          <div style="line-height:1.1">Tesla GFMS</div>
+          <div style="font-size:.8rem;color:#9ca3af;">UI Prototype</div>
+        </div>
+      </div>
+
+      <div class="nav-section">Main</div>
+      <a class="nav-link" href="dashboard.html">Dashboard</a>
+
+      <div class="nav-section">Modules</div>
+      <a class="nav-link" href="production-orders.html">Production</a>
+      <a class="nav-link" href="inventory-items.html">Inventory</a>
+      <a class="nav-link" href="employees.html">HR</a>
+      <a class="nav-link active" href="quality-checks.html">Quality</a>
+
+      <div class="nav-section">Prototype</div>
+      <a class="nav-link" href="index.html">UI Home</a>
+    </aside>
+
+    <main class="main">
+      <div class="topbar mb-4">
+        <div>
+          <div style="font-weight:900;font-size:1.1rem;">Quality Checks</div>
+          <div style="color:#6b7280;font-size:.9rem;">Log inspections, status and defects for each order.</div>
+        </div>
+        <div class="d-flex gap-2">
+          <a class="btn btn-outline-dark" href="quality-add.html">Add Check</a>
+          <button class="btn btn-tesla">Export</button>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="p-3 border-bottom d-flex flex-wrap gap-2 justify-content-between align-items-center">
+          <div style="font-weight:800;">Inspection Log</div>
+          <div class="d-flex gap-2">
+            <select class="form-select" style="max-width:170px">
+              <option>All Status</option>
+              <option>pending</option>
+              <option>pass</option>
+              <option>fail</option>
+            </select>
+            <input class="form-control" style="max-width:240px" placeholder="Search order #" />
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Order #</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th class="text-end">Defects</th>
+                <th>Notes</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-semibold">ORD-2025-0101</td>
+                <td>2025-12-19 10:12</td>
+                <td><span class="badge text-bg-warning">pending</span></td>
+                <td class="text-end">0</td>
+                <td class="text-muted">Awaiting inspection</td>
+                <td class="text-end"><button class="btn btn-sm btn-outline-dark">Update</button></td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">ORD-2025-0098</td>
+                <td>2025-12-18 15:40</td>
+                <td><span class="badge text-bg-success">pass</span></td>
+                <td class="text-end">0</td>
+                <td class="text-muted">All checks OK</td>
+                <td class="text-end"><button class="btn btn-sm btn-outline-dark">View</button></td>
+              </tr>
+              <tr>
+                <td class="fw-semibold">ORD-2025-0097</td>
+                <td>2025-12-18 12:22</td>
+                <td><span class="badge text-bg-danger">fail</span></td>
+                <td class="text-end">3</td>
+                <td class="text-muted">Connector defect batch</td>
+                <td class="text-end"><button class="btn btn-sm btn-outline-dark">Recheck</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
